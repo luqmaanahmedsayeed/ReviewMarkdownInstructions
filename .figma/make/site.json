@@ -1,1 +1,11 @@
-{}
+{
+  "title": "odd-form",
+  "description": "Helps users complete the workflow outlined in the provided Markdown instructions, using reference images to guide the experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
