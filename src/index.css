@@ -1,10 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,700&family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --color-paper: #f6f3ea;
+  --color-ink: #18181a;
+  --color-blue: #0a4ca4;
+  --color-red: #f23d2b;
+  --color-gold: #f4bf2a;
+  --font-sans: 'Geist', Arial, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-mono: 'Geist Mono', monospace;
+  --spacing-gutter: clamp(1.25rem, 5.3vw, 6.5rem);
+  --ease-print: cubic-bezier(.2,.75,.25,1);
+  --animate-print: print-in .52s var(--ease-print) both;
+  --animate-type: type-in .65s steps(25,end) .32s both;
+}
+
+@keyframes print-in {
+  from { transform: translateY(9px); filter: blur(3px); opacity: .65; }
+  to { transform: translateY(0); filter: blur(0); opacity: 1; }
+}
+
+@keyframes type-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
+
+  body { background: var(--color-paper) url('/art/paper.png'); color: var(--color-ink); }
+  button, summary { cursor: pointer; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  [id] { scroll-margin-top: 6rem; }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
     outline: 2px solid currentColor;
