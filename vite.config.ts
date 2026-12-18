@@ -37,6 +37,7 @@ react(),
       },
     },
     server: {
+      allowedHosts: ['sb-7gmrqg69f3dd.vercel.run'],
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
       strictPort: true,
